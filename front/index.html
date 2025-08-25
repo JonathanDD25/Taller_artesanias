@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller 1</title>
+        <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+    <h1>Gestión de Taller Artesanos</h1>
+    <p>Administra artesanos, productos y ventas</p>
+    </nav>
+
+    <!-- Selector -->
+    <h2>Selecciona la entidad</h2>
+    <div>
+    <button onclick="cambiarVista('artesanos')">Artesanos</button>
+    <button onclick="cambiarVista('productos')">Productos</button>
+    <button onclick="cambiarVista('ventas')">Ventas</button>
+    </div>
+
+    <!-- Formulario dinámico -->
+    <h2 id="tituloForm">Formulario</h2>
+    <form id="dataForm">
+    <input type="hidden" id="id_registro">
+
+    <div id="formCampos"><!-- Aquí se generan inputs según entidad --></div>
+
+    <button type="submit" id="btnGuardar">Guardar</button>
+    <button type="button" id="btnCancelar" onclick="resetForm()">Cancelar</button>
+    </form>
+
+    <!-- Contenedor de Cards -->
+    <div id="contenedorCards"></div>
+
+    <!-- Plantilla de Card -->
+    <template id="templateCard">
+    <div class="card">
+        <h3 class="tituloCard"></h3>
+        <p class="detalleCard"></p>
+        <div>
+        <button class="btn-editar">Editar</button>
+        <button class="btn-eliminar">Eliminar</button>
+        </div>
+    </div>
+    </template>
+
+    <script src="index.js"></script>
+</body>
+</html>
